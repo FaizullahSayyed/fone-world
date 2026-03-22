@@ -1,0 +1,146 @@
+/* Footer Styles */
+.footer {
+  background: #07072e;
+  color: white;
+  margin-top: auto;
+  padding: 2rem 0 1rem;
+  border-top: 1px solid #333;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Social Media Section */
+.social-section {
+  text-align: center;
+}
+
+.social-section h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.2rem;
+  color: #00d4ff;
+}
+
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.social-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.facebook {
+  background: #1877f2;
+  border-color: #1877f2;
+}
+
+.facebook:hover {
+  background: #166fe5;
+  border-color: #166fe5;
+}
+
+.instagram {
+  background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+  border-color: #e6683c;
+}
+
+.instagram:hover {
+  background: linear-gradient(45deg, #e8872a 0%,#d55a32 25%,#c92539 50%,#b91e5c 75%,#a9167e 100%);
+}
+
+.twitter {
+  background: #1da1f2;
+  border-color: #1da1f2;
+}
+
+.twitter:hover {
+  background: #1a91da;
+  border-color: #1a91da;
+}
+
+/* Copyright Section */
+.copyright-section {
+  text-align: center;
+  border-top: 1px solid #333;
+  padding-top: 1rem;
+}
+
+.copyright {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #ccc;
+  line-height: 1.5;
+}
+
+.copyright strong {
+  color: #00d4ff;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .footer {
+    padding: 1.5rem 0 1rem;
+  }
+
+  .footer-container {
+    gap: 1.5rem;
+  }
+
+  .social-buttons {
+    gap: 0.75rem;
+  }
+
+  .social-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .social-section h3 {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-container {
+    padding: 0 0.75rem;
+  }
+
+  .social-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .social-btn {
+    width: 100%;
+    max-width: 200px;
+    justify-content: center;
+  }
+
+  .copyright {
+    font-size: 0.85rem;
+  }
+}
