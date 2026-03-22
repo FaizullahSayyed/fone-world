@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { FaRobot, FaPhoneAlt } from 'react-icons/fa'
 import Header from '../components/Header'
+import Carousel from '../components/Carousel'
 import PhoneList from '../components/PhoneList'
 import FreshArrivals from '../components/FreshArrivals'
 import BestSelling from '../components/BestSelling'
@@ -12,6 +13,7 @@ const Home: React.FC = () => (
   <div className="app-layout">
     <Header />
     <main className="main-content">
+      <Carousel />
       <div style={{ margin: '1rem' }}>
         <p>Explore top phones, prices, and features in one place.</p>
         <PhoneList />

@@ -1,10 +1,20 @@
 import React, { useState } from 'react'
-import { FaSearch, FaHeart, FaShoppingCart, FaBars } from 'react-icons/fa'
+import { useNavigate } from 'react-router-dom'
+import { FaSearch, FaHeart, FaShoppingCart, FaBars, FaUserCircle } from 'react-icons/fa'
 import { FiSmartphone } from 'react-icons/fi'
 import './Header.css'
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const navigate = useNavigate()
+
+  const userName = localStorage.getItem('userName')
+
+  const handleLogout = () => {
+    localStorage.removeItem('token')
+    localStorage.removeItem('userName')
+    navigate('/')
+  }
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen)
 
@@ -38,7 +48,15 @@ const Header: React.FC = () => {
               <FaShoppingCart />
               <span className="cart-count">3</span>
             </button>
-            <button className="login-btn">Login</button>
+            {userName ? (
+              <div className="user-profile">
+                <FaUserCircle className="user-icon" />
+                <span className="user-name">{userName}</span>
+                <button className="logout-btn" onClick={handleLogout}>Logout</button>
+              </div>
+            ) : (
+              <button className="login-btn" onClick={() => navigate('/login')}>Login</button>
+            )}
           </div>
         </nav>
 
@@ -71,7 +89,15 @@ const Header: React.FC = () => {
             <span className="mobile-label">Cart</span>
             <span className="mobile-cart-count">3</span>
           </button>
-          <button className="mobile-login-btn">Login</button>
+          {userName ? (
+            <div className="mobile-user-profile">
+              <FaUserCircle className="mobile-user-icon" />
+              <span className="mobile-user-name">{userName}</span>
+              <button className="mobile-logout-btn" onClick={() => { handleLogout(); setIsMenuOpen(false); }}>Logout</button>
+            </div>
+          ) : (
+            <button className="mobile-login-btn" onClick={() => { navigate('/login'); setIsMenuOpen(false); }}>Login</button>
+          )}
         </div>
       </div>
     </header>
